@@ -16,5 +16,6 @@ class DayTarget extends Model
         'method',
         'role',
         'target',
+        'create_date',
     ];
 }

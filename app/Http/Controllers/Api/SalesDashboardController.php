@@ -102,9 +102,18 @@ class SalesDashboardController extends Controller
             ->get();
 
         $mandatoryMenus = ['Attendance', 'Customer', 'PMS', 'User Report', 'Training'];
+        
+        if (in_array($role_id, ['14', '32', '48'])) {
+            $mandatoryMenus = array_diff($mandatoryMenus, ['User Report']);
+        }
         $filteredMenu = [];
 
         foreach ($menuItems as $item) {
+            // Explicitly hide 'User Report' for HOD, Admin, and Account Manager
+            if ($item->menu_title === 'User Report' && in_array($role_id, ['14', '32', '48'])) {
+                continue;
+            }
+            
             $isMandatory = in_array($item->menu_title, $mandatoryMenus);
             $isAllowed = false;
             

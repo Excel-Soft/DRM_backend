@@ -23,5 +23,11 @@ class Target extends Model
         'kwa',
         'vas',
         'pleanty',
+        'max_amount',
+        'package',
+        'start_date',
+        'end_date',
+        'create_data',
+        'detail',
     ];
 }

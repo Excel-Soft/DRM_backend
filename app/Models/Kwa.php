@@ -16,6 +16,8 @@ class Kwa extends Model
         'user_id',
         'com_id',
         'kwa',
+        'remaning',
+        'detail',
         'type',
         'create_at',
     ];

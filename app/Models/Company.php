@@ -28,6 +28,26 @@ class Company extends Model
      */
     public function assignee()
     {
-        return $this->belongsTo(User::class, 'assignId', 'user_id');
+        return $this->belongsTo(UserProfile::class, 'assignId', 'user_id');
+    }
+
+    public function lastFollowup()
+    {
+        return $this->hasOne(LastFollowup::class, 'com_id', 'id')->orderBy('id', 'desc');
+    }
+
+    public function verifyGm()
+    {
+        return $this->hasOne(VerifyGm::class, 'com_id', 'id')->orderBy('id', 'desc');
+    }
+
+    public function gmAccount()
+    {
+        return $this->hasOne(GmAccount::class, 'com_id', 'id')->orderBy('id', 'desc');
+    }
+
+    public function latestInvoice()
+    {
+        return $this->hasOne(Invoice::class, 'com_id', 'id')->orderBy('invoice_id', 'desc');
     }
 }
